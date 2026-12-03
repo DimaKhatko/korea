@@ -10,7 +10,7 @@ const PRIVACY_URL = "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4
 
 /** Fallbacks offered when sending fails (same contacts as in the footer). */
 const TELEGRAM_URL = "https://t.me/point_camp";
-const PHONE = { href: "tel:+380662217373", text: "+38 066 221 73 73" };
+const PHONE = { href: "tel:+380992217373", text: "+38 099 221 73 73" };
 
 const COPY = {
   submit: "Залишити заявку",

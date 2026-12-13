@@ -226,8 +226,9 @@
   }
 
   html {
-    scroll-behavior: smooth;
-    /* Anchor jumps land below the sticky mobile header (75 px); it is static from lg. */
+    /* Anchor jumps land below the sticky mobile header (75 px); it is static from lg.
+       Smooth scrolling is done by src/lib/smooth-anchors.ts, never by a global
+       scroll-behavior (it broke the Instagram in-app browser on winter). */
     scroll-padding-top: 80px;
   }
 
@@ -237,11 +238,6 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
 
   /* The reference pages keep the browser default line-height (preflight sets 1.5). */
   html {

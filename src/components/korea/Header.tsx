@@ -1,6 +1,7 @@
 import { Suspense, lazy, useRef, useState, type MouseEvent } from "react";
 import { useReplayWhenHydrated } from "@/lib/prehydration";
 import { Logo } from "./Logo";
+import { scrollToHash } from "@/lib/smooth-anchors";
 
 const loadMenu = () => import("./MobileMenu");
 const MobileMenu = lazy(loadMenu);
@@ -52,15 +53,9 @@ export function Header() {
       return;
     }
     pendingHash.current = null;
-    requestAnimationFrame(() => {
-      const target = document.querySelector<HTMLElement>(hash);
-      if (!target) return;
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      window.history.pushState(null, "", hash);
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
-    });
+    // The sheet is closed: glide to the section (the shared script also updates the hash
+    // and moves focus to the section).
+    requestAnimationFrame(() => scrollToHash(hash));
   }
 
   return (

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Logo } from "./Logo";
+import { Subscribe } from "./Subscribe";
 
 /* ---------- Copy and data (edit here; URLs as in the reference) */
 
@@ -199,7 +200,7 @@ function IconList({ items }: { items: IconLink[] }) {
  */
 export function Footer() {
   return (
-    <footer className="kr-cv [--cv-h:1201px] md:[--cv-h:817px] lg:[--cv-h:513px] bg-ink text-sticker">
+    <footer className="kr-cv [--cv-h:1540px] md:[--cv-h:1084px] lg:[--cv-h:716px] bg-ink text-sticker">
       <div className="mx-auto flex flex-col gap-8 px-5 pt-12 pb-8 md:max-w-[680px] md:gap-12 lg:max-w-[1280px] lg:px-10 lg:pt-[72px] lg:pb-9">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.3fr_1fr_1fr]">
           <div className="flex max-w-[360px] flex-col gap-[14px]">
@@ -243,6 +244,8 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <Subscribe placement="footer" />
 
         <div className="flex flex-col gap-2.5 border-t border-[#3a3833] pt-5 md:flex-row md:flex-wrap md:justify-between md:gap-4 md:pt-6">
           <p className="m-0 text-[13px] text-[#bdb6a6]">{COPY.copyright}</p>

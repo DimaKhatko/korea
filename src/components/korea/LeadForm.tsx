@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { TG_CONFIRM_READY, TG_CONFIRM_URL } from "@/lib/korea";
 import { submitLead, type LeadData } from "@/lib/lead";
 import { useReplayWhenHydrated } from "@/lib/prehydration";
+import { TapField, useTapForm } from "@/lib/tap-field";
 
 /* ---------- Copy (edit here) */
 
@@ -106,6 +107,7 @@ export function LeadForm() {
   const sendingRef = useRef(false);
   // A submit made before hydration was held by the inline guard; it is replayed here.
   useReplayWhenHydrated(formRef);
+  const tap = useTapForm();
 
   function revalidate(field: FieldName) {
     if (!errors[field] || !formRef.current) return;
@@ -117,6 +119,8 @@ export function LeadForm() {
     event.preventDefault();
     const form = event.currentTarget;
     if (sendingRef.current) return;
+    // Submitted untouched: mount the fields so that the errors have something to point at.
+    tap.openAll();
 
     const next: Errors = {};
     for (const field of FIELD_ORDER) {
@@ -258,7 +262,8 @@ export function LeadForm() {
       >
         <div className={fieldClass("name")}>
           <label htmlFor={ID.name}>Імʼя</label>
-          <input
+          <TapField
+            tap={tap}
             id={ID.name}
             name="name"
             placeholder="Олена"
@@ -273,7 +278,8 @@ export function LeadForm() {
 
         <div className={fieldClass("phone")}>
           <label htmlFor={ID.phone}>Телефон</label>
-          <input
+          <TapField
+            tap={tap}
             id={ID.phone}
             name="phone"
             type="tel"
@@ -290,7 +296,8 @@ export function LeadForm() {
 
         <div className={fieldClass("email")}>
           <label htmlFor={ID.email}>E-mail</label>
-          <input
+          <TapField
+            tap={tap}
             id={ID.email}
             name="email"
             type="email"
@@ -307,7 +314,8 @@ export function LeadForm() {
 
         <div className="pk-field">
           <label htmlFor={ID.participant}>Імʼя та вік учасника</label>
-          <input
+          <TapField
+            tap={tap}
             id={ID.participant}
             name="participant"
             placeholder="Імʼя та вік дитини"
@@ -316,9 +324,11 @@ export function LeadForm() {
         </div>
 
         {/* Honeypot: invisible to people, left empty by them; bots tend to fill it. */}
-        <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
-          <input id={ID.website} name="website" type="text" tabIndex={-1} autoComplete="off" />
-        </div>
+        {tap.open && (
+          <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
+            <input id={ID.website} name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+        )}
 
         <div className="grid gap-1.5">
           <label className="pk-check" htmlFor={ID.consent}>

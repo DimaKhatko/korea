@@ -145,7 +145,7 @@
  * FAQ toggle 32 + 2×2 px). The pk-* rule above only reaches elements with a pk-* class.
  */
 :where(.pk-list li)::before,
-:where(.pk-field input, .pk-field select),
+:where(.pk-field input, .pk-field .sb-open, .pk-field select),
 :where(.pk-faq summary)::after {
   box-sizing: content-box;
 }

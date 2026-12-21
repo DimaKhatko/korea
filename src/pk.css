@@ -54,7 +54,7 @@
  box-shadow:var(--shadow-hard);transition:transform .08s steps(1),box-shadow .08s steps(1)}
 .pk-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .pk-btn:active{transform:translate(4px,4px);box-shadow:none}
-.pk-btn:focus-visible,.pk-field input:focus-visible,.pk-field select:focus-visible,.pk-faq summary:focus-visible,.pk-check input:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.pk-btn:focus-visible,.pk-field input:focus-visible,.pk-field .sb-open:focus-visible,.pk-field select:focus-visible,.pk-faq summary:focus-visible,.pk-check input:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 .pk-btn--ink{background:var(--ink);color:var(--sticker)}
 .pk-btn--ghost{background:transparent;box-shadow:none}
 .pk-btn--ghost:hover{background:var(--sticker);box-shadow:none;transform:none}
@@ -90,10 +90,12 @@
 /* ---------- form */
 .pk-field{display:grid;gap:6px}
 .pk-field label{font:800 14px/1.2 var(--font-sans);color:var(--ink)}
-.pk-field input,.pk-field select{min-height:52px;padding:0 14px;border:2px solid var(--ink-line);border-radius:var(--radius-sm);background:var(--sticker);color:var(--ink);font:400 17px/1.2 var(--font-sans)}
+.pk-field input,.pk-field .sb-open,.pk-field select{min-height:52px;padding:0 14px;border:2px solid var(--ink-line);border-radius:var(--radius-sm);background:var(--sticker);color:var(--ink);font:400 17px/1.2 var(--font-sans)}
 .pk-field input::placeholder{color:var(--ink-soft)}
-.pk-field input:hover{border-color:var(--ink)}
-.pk-field--error input{border-color:var(--marker-deep)}
+.pk-field .sb-open{text-align:left;cursor:text;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-field .sb-open.is-empty{color:var(--ink-soft)}
+.pk-field input:hover,.pk-field .sb-open:hover{border-color:var(--ink)}
+.pk-field--error input,.pk-field--error .sb-open{border-color:var(--marker-deep)}
 .pk-field__msg{font:600 14px/1.4 var(--font-sans);color:var(--ink-soft)}
 .pk-field--error .pk-field__msg{color:var(--marker-deep)}
 .pk-check{display:flex;gap:10px;align-items:flex-start;font:400 15px/1.45 var(--font-sans);color:var(--ink-soft)}

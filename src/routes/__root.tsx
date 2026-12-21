@@ -15,6 +15,7 @@ import { GTM_ID } from "@/lib/analytics";
 import { PAGE_TITLE } from "@/lib/korea";
 import { PREHYDRATION_GUARD } from "@/lib/prehydration";
 import { SMOOTH_ANCHORS } from "@/lib/smooth-anchors";
+import { SUBSCRIBE_GUARD } from "@/lib/subscribe-guard";
 
 /**
  * Deferred Google Tag Manager (same loader as pointcamp-winter). `window.dataLayer` is
@@ -133,6 +134,8 @@ export const Route = createRootRoute({
       { rel: "manifest", href: `${import.meta.env.BASE_URL}site.webmanifest` },
     ],
     scripts: [
+      // Newsletter fields stay out of the lead form autofill (src/lib/subscribe-guard.ts).
+      { children: SUBSCRIBE_GUARD },
       // Holds submits and taps on JS-only buttons until hydration (src/lib/prehydration.ts).
       { children: PREHYDRATION_GUARD },
       // Smooth anchor scrolling for every in-page link, from the first paint (src/lib/smooth-anchors.ts).

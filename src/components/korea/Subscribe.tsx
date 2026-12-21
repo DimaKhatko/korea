@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useReplayWhenHydrated } from "@/lib/prehydration";
 import { isValidEmail, submitSubscribe, type SubscribePlacement } from "@/lib/subscribe";
+import { SUBSCRIBE_FIELD } from "@/lib/subscribe-guard";
 
 /* ---------- Copy (Dima, 15.12.2026; no word about how often letters come) */
 
@@ -44,12 +45,12 @@ export function Subscribe({ placement }: { placement: SubscribePlacement }) {
     if (sendingRef.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    const email = String(data.get("email") ?? "").trim();
+    const email = String(data.get("subscriber") ?? "").trim();
 
     const message = !email ? COPY.emailEmpty : isValidEmail(email) ? undefined : COPY.emailInvalid;
     setError(message);
     if (message) {
-      form.querySelector<HTMLElement>(`#${id}-email`)?.focus();
+      form.querySelector<HTMLElement>(`#${id}-field`)?.focus();
       return;
     }
     // Honeypot filled: a bot. Pretend success, send nothing.
@@ -112,16 +113,21 @@ export function Subscribe({ placement }: { placement: SubscribePlacement }) {
           className="flex w-full flex-col gap-2 lg:w-auto lg:min-w-[420px]"
         >
           <div className={`pk-field${error ? " pk-field--error" : ""}`}>
-            <label htmlFor={`${id}-email`} className="sr-only">
+            <label htmlFor={`${id}-field`} className="sr-only">
               {COPY.label}
             </label>
             <div className="flex flex-col gap-3 md:flex-row">
               <input
-                id={`${id}-email`}
-                name="email"
-                type="email"
+                {...{ [SUBSCRIBE_FIELD]: "" }}
+                id={`${id}-field`}
+                name="subscriber"
+                type="text"
                 inputMode="email"
-                autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                readOnly
+                autoComplete="off"
                 placeholder={COPY.placeholder}
                 aria-invalid={error ? true : false}
                 aria-describedby={error ? `${id}-msg` : undefined}

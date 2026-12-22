@@ -7,7 +7,12 @@ import { Subscribe } from "./Subscribe";
 const COPY = {
   description:
     "Подорож до Південної Кореї для підлітків та молоді: Сеул, Кьонджу, Пусан. Весняні канікули, березень 2027.",
-  copyright: "© 2026 PointCamp. Усі права захищені.",
+  copyright: "© 2026 PointCamp. ФОП Хатько Д. Г., Ужгород",
+  /** Public contract of this trip (PDF on Google Drive). Same terms as in src/lib/faq.ts. */
+  contract: {
+    href: "https://drive.google.com/file/d/1DhiWtJgmlgVzi6MqgMROeuj_mHVLujdi/preview",
+    text: "Публічний договір",
+  },
   privacy: {
     href: "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview",
     text: "Обробка персональних даних",
@@ -195,12 +200,12 @@ function IconList({ items }: { items: IconLink[] }) {
 
 /**
  * Footer from 11-footer on ink. Below md: one column (brand, then the four lists), bottom
- * row stacked with the document link first. md–lg: 2 columns. From lg: 5 columns
- * 1.5fr 0.9fr 1.3fr 1fr 1fr; bottom row © left, document link right.
+ * row stacked with the document links first. md–lg: 2 columns. From lg: 5 columns
+ * 1.5fr 0.9fr 1.3fr 1fr 1fr; bottom row © left, document links right.
  */
 export function Footer() {
   return (
-    <footer className="kr-cv [--cv-h:1540px] md:[--cv-h:1084px] lg:[--cv-h:716px] bg-ink text-sticker">
+    <footer className="kr-cv [--cv-h:1568px] md:[--cv-h:1116px] lg:[--cv-h:716px] bg-ink text-sticker">
       <div className="mx-auto flex flex-col gap-8 px-5 pt-12 pb-8 md:max-w-[680px] md:gap-12 lg:max-w-[1280px] lg:px-10 lg:pt-[72px] lg:pb-9">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.3fr_1fr_1fr]">
           <div className="flex max-w-[360px] flex-col gap-[14px]">
@@ -249,13 +254,18 @@ export function Footer() {
 
         <div className="flex flex-col gap-2.5 border-t border-[#3a3833] pt-5 md:flex-row md:flex-wrap md:justify-between md:gap-4 md:pt-6">
           <p className="m-0 text-[13px] text-[#bdb6a6]">{COPY.copyright}</p>
-          <a
-            href={COPY.privacy.href}
-            {...linkTarget(COPY.privacy.href)}
-            className={`${LINK} order-first md:order-none md:text-[13px]`}
-          >
-            {COPY.privacy.text}
-          </a>
+          <div className="order-first flex flex-col gap-2.5 md:order-none md:flex-row md:gap-7">
+            {[COPY.contract, COPY.privacy].map((doc) => (
+              <a
+                key={doc.href}
+                href={doc.href}
+                {...linkTarget(doc.href)}
+                className={`${LINK} md:text-[13px]`}
+              >
+                {doc.text}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

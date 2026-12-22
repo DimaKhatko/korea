@@ -82,3 +82,7 @@ Prerender needs a working Vite preview server; sandbox environments that cannot 
 - `src/server.ts` has a pre-existing prettier error (template code); `eslint .` fails on it until it is reformatted.
 - `vite-tsconfig-paths` deprecation notice on every build: the Lovable wrapper (also the latest 2.27.3) adds the plugin itself; it goes away when the wrapper switches to Vite's `resolve.tsconfigPaths`.
 - Root `NotFoundComponent` / `ErrorComponent` in `__root.tsx` are English template copy.
+
+## IndexNow (22.12.2026)
+- `scripts/indexnow.mjs` tells Bing about an update after every `firebase deploy` (`postdeploy` hook in `firebase.json`). It reads the URLs from `dist/client/sitemap.xml`, does nothing when the sitemap is empty (noindex) and never fails a deploy. Look for `IndexNow: <host>, 1 URL(s), HTTP 200` (or 202) in the deploy output.
+- The key file `public/e8e4e00a829a25ba042a65bf0c461291.txt` is public by design and is the same on every PointCamp landing: never delete or rename it.

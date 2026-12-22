@@ -2,6 +2,7 @@
   "hosting": {
     "target": "korea",
     "public": "dist/client",
+    "postdeploy": "node scripts/indexnow.mjs dist/client",
     "ignore": [
       "firebase.json",
       "**/.*",

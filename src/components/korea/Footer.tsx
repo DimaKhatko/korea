@@ -7,7 +7,7 @@ import { Subscribe } from "./Subscribe";
 const COPY = {
   description:
     "Подорож до Південної Кореї для підлітків та молоді: Сеул, Кьонджу, Пусан. Весняні канікули, березень 2027.",
-  copyright: "© 2026 PointCamp. ФОП Хатько Д. Г., Ужгород",
+  copyright: "© 2026 PointCamp. Усі права захищені.",
   /** Public contract of this trip (PDF on Google Drive). Same terms as in src/lib/faq.ts. */
   contract: {
     href: "https://drive.google.com/file/d/1DhiWtJgmlgVzi6MqgMROeuj_mHVLujdi/preview",

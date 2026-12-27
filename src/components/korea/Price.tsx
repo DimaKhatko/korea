@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import starSticker from "@/assets/korea/sticker-star-holo.webp";
 import { PRICE_EUR, PRICE_EXTRAS, TRIP_DATES } from "@/lib/korea";
 import { PaperDivider } from "./PaperDivider";
-import { Subscribe } from "./Subscribe";
 
 /* ---------- Copy and data (edit here) */
 
@@ -92,8 +91,6 @@ export function Price() {
             </ul>
           </div>
         </div>
-
-        <Subscribe placement="price" />
       </div>
     </section>
   );

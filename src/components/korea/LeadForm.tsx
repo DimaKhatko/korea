@@ -7,7 +7,7 @@ import { TapField, useTapForm } from "@/lib/tap-field";
 /* ---------- Copy (edit here) */
 
 /** Personal-data document (same link as in the footer reference). */
-const PRIVACY_URL = "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview";
+const PRIVACY_URL = "https://drive.google.com/file/d/1X53n_B0ZC4F87UTKorWTiP-pTQzzflGD/preview";
 
 /** Fallbacks offered when sending fails (same contacts as in the footer). */
 const TELEGRAM_URL = "https://t.me/point_camp";

@@ -10,11 +10,11 @@ const COPY = {
   copyright: "© 2026 PointCamp. Усі права захищені.",
   /** Public contract of this trip (PDF on Google Drive). Same terms as in src/lib/faq.ts. */
   contract: {
-    href: "https://drive.google.com/file/d/1DhiWtJgmlgVzi6MqgMROeuj_mHVLujdi/preview",
+    href: "https://drive.google.com/file/d/1v2n8p92jypqD7TaZs213MJ-E2jV2J3a1/preview",
     text: "Публічний договір",
   },
   privacy: {
-    href: "https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview",
+    href: "https://drive.google.com/file/d/1X53n_B0ZC4F87UTKorWTiP-pTQzzflGD/preview",
     text: "Обробка персональних даних",
   },
 };

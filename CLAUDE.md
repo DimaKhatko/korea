@@ -62,7 +62,9 @@ Header · Hero `#top` · About `#about` · WhyUs `#why` · Reviews `#reviews` ·
 - Install: `bun install`
 - Clean build: `rm -rf dist && bun run build`
 - Serve the build locally: `bunx serve dist/client -p 5000`
-- Deploy: `firebase deploy --only hosting:korea` — deploys are done by Dima only.
+- `node scripts/check-static.mjs` — checks the built page (price and dates in the page and in JSON-LD, form, contract links, GTM, Bing meta, FAQ, indexing).
+- **Live deploy goes through GitHub Actions** (`.github/workflows/deploy-live.yml`, secret `FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24`), **only after Dima's «ок» for this release**: add a line to `.github/live-releases.md` and push it to `main`, then follow the run to the end. Other pushes to `main` deploy nothing; there is no test address.
+- Fallback by hand (Dima): `rm -rf dist && bun run build`, then `firebase deploy --only hosting:korea`. Roll back: Firebase console > Hosting > `pointcamp-korea` > release history > Rollback.
 
 Cloud sessions: the `korea` environment allows `hook.eu1.make.com` (the default one does not), needed only for live lead tests.
 
